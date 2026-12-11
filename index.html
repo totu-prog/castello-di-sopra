@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vini Castello di Sopra – Für Gastronomen (Simulation)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#F6F3ED;color:#231C19;font-family:Inter,system-ui,sans-serif}
+a{color:#6B1F2A}a:hover{color:#4A1520}
+input,select,button{font:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600}
+.banner{background:#231C19;color:#F6F3ED;font-size:13px;text-align:center;padding:8px 16px}
+header{padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.brand{font-size:24px;color:#6B1F2A}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E5550}
+nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:15px}
+nav a.plain{text-decoration:none;color:#231C19}
+.btn{display:inline-block;text-decoration:none;background:#6B1F2A;color:#fff;padding:12px 20px;border-radius:8px;font-weight:600;border:none;cursor:pointer}
+.btn:hover{color:#fff;background:#4A1520}
+.btn-o{display:inline-block;text-decoration:none;border:1.5px solid #6B1F2A;color:#6B1F2A;padding:15px 24px;border-radius:8px;font-weight:600}
+.langs{display:flex;gap:4px;padding:4px;border:1px solid #CFC6BC;border-radius:10px}
+.langs button{border:none;border-radius:6px;padding:8px 12px;min-width:44px;min-height:36px;font-weight:600;font-size:14px;cursor:pointer;background:transparent;color:#231C19}
+.langs button[aria-pressed=true]{background:#6B1F2A;color:#fff}
+.hero{padding:40px 24px 72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero .txt{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.kicker{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3F6B35}
+h1{margin:0;font-size:50px;line-height:1.08}
+.lead{margin:0;font-size:19px;line-height:1.55;color:#4A413C}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:20px;font-size:14px;color:#4A413C}
+.hero img{flex:1 1 380px;min-width:0;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+section.band{padding:72px 24px}
+.white{background:#fff}
+h2{margin:0;font-size:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:10px;padding:24px;background:#F6F3ED;border-radius:12px}
+.card h3{margin:0;font-size:18px;color:#6B1F2A}
+.card p,.step span{margin:0;font-size:15px;line-height:1.55;color:#4A413C}
+.stack{display:flex;flex-direction:column;gap:40px}
+ol{margin:0;padding:0;list-style:none}
+.step{display:flex;flex-direction:column;gap:8px}
+.step .n{font-family:Fraunces,Georgia,serif;font-size:40px;color:#6B1F2A}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+th,td{padding:14px 8px;text-align:left}
+thead tr{border-bottom:2px solid #231C19}
+tbody tr{border-bottom:1px solid #E6DED3}
+td:first-child{font-weight:600}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+.split{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.split img{flex:1 1 420px;min-width:0;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.split .txt{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.form-band{background:#6B1F2A;color:#fff}
+.form-band .wrap{display:flex;flex-wrap:wrap;gap:48px}
+.form-band .txt{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.form-band .txt p{margin:0;line-height:1.55;color:#F3E6E8}
+.panel{flex:1 1 420px;min-width:0;background:#fff;color:#231C19;border-radius:12px;padding:28px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+label.full{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;font-weight:400}
+input[type=text],input[type=email],input[type=tel],select{padding:12px;border:1px solid #B9AFA6;border-radius:6px;background:#fff}
+form .btn{grid-column:1/-1;padding:16px;font-size:16px}
+footer{padding:32px 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#5E5550}
+@media (max-width:600px){h1{font-size:36px}form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="banner" data-t="banner"></div>
+<header class="wrap">
+<div><div class="serif brand">Castello di Sopra</div><div class="tag" data-t="tagline"></div></div>
+<nav>
+<a class="plain" href="#vorteile" data-t="nav1"></a>
+<a class="plain" href="#ablauf" data-t="nav2"></a>
+<a class="plain" href="#weine" data-t="nav3"></a>
+<div class="langs" role="group" aria-label="Sprache / Lingua / Language">
+<button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button>
+</div>
+<a class="btn" href="#muster" data-t="navCta"></a>
+</nav>
+</header>
+
+<section class="hero wrap">
+<div class="txt">
+<span class="kicker" data-t="heroKicker"></span>
+<h1 class="serif" data-t="h1"></h1>
+<p class="lead" data-t="heroP"></p>
+<div class="row"><a class="btn" style="padding:16px 24px;font-size:16px" href="#muster" data-t="cta1"></a><a class="btn-o" href="#weine" data-t="cta2"></a></div>
+<div class="badges"><span>✓ <span data-t="b1"></span></span><span>✓ <span data-t="b2"></span></span><span>✓ <span data-t="b3"></span></span></div>
+</div>
+<img src="hero.jpg" data-alt="heroAlt" alt="">
+</section>
+
+<section id="vorteile" class="band white"><div class="wrap stack">
+<h2 class="serif" data-t="advH"></h2>
+<div class="grid">
+<div class="card"><h3 data-t="a1h"></h3><p data-t="a1p"></p></div>
+<div class="card"><h3 data-t="a2h"></h3><p data-t="a2p"></p></div>
+<div class="card"><h3 data-t="a3h"></h3><p data-t="a3p"></p></div>
+<div class="card"><h3 data-t="a4h"></h3><p data-t="a4p"></p></div>
+</div></div></section>
+
+<section id="ablauf" class="band"><div class="wrap stack">
+<h2 class="serif" data-t="stepsH"></h2>
+<ol class="grid">
+<li class="step"><span class="n">1</span><strong data-t="s1h"></strong><span data-t="s1p"></span></li>
+<li class="step"><span class="n">2</span><strong data-t="s2h"></strong><span data-t="s2p"></span></li>
+<li class="step"><span class="n">3</span><strong data-t="s3h"></strong><span data-t="s3p"></span></li>
+<li class="step"><span class="n">4</span><strong data-t="s4h"></strong><span data-t="s4p"></span></li>
+</ol></div></section>
+
+<section id="weine" class="band white"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<h2 class="serif" data-t="winesH"></h2>
+<p style="margin:0;font-size:16px;color:#4A413C" data-t="winesP"></p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th data-t="thWine"></th><th data-t="thType"></th><th data-t="thPair"></th><th data-t="thPrice"></th></tr></thead>
+<tbody id="wines"></tbody>
+</table></div>
+<p style="margin:0;font-size:14px;color:#5E5550"><span data-t="min"></span> <a href="#muster" data-t="kit"></a></p>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<img src="tasting.jpg" data-alt="tastAlt" alt="">
+<div class="txt"><span class="kicker" data-t="tastKicker"></span><h2 class="serif" style="font-size:32px;line-height:1.2" data-t="tastH"></h2><p style="margin:0;font-size:16px;line-height:1.55;color:#4A413C" data-t="tastP"></p></div>
+</div></section>
+
+<section id="muster" class="band form-band"><div class="wrap">
+<div class="txt"><h2 class="serif" data-t="formH"></h2><p style="font-size:17px" data-t="formP"></p><p style="font-size:15px" data-t="formWa"></p></div>
+<div class="panel">
+<form id="form">
+<label><span data-t="fName"></span><input type="text" required></label>
+<label><span data-t="fBiz"></span><input type="text"></label>
+<label><span data-t="fMail"></span><input type="email"></label>
+<label><span data-t="fTel"></span><input type="tel"></label>
+<label><span data-t="fCity"></span><input type="text"></label>
+<label><span data-t="fType"></span><select><option data-t="o1"></option><option data-t="o2"></option><option data-t="o3"></option></select></label>
+<label class="full"><input type="checkbox"><span data-t="check"></span></label>
+<button class="btn" type="submit" data-t="submit"></button>
+</form>
+<div id="thanks" hidden style="padding:24px 0;display:flex;flex-direction:column;gap:12px">
+<h3 class="serif" style="margin:0;font-size:28px;color:#3F6B35" data-t="thanksH"></h3>
+<p style="margin:0;font-size:16px;line-height:1.55" data-t="thanksP"></p>
+<button type="button" id="back" class="btn-o" style="align-self:flex-start;background:none;cursor:pointer;padding:12px 20px" data-t="back"></button>
+</div>
+</div>
+</div></section>
+
+<footer class="wrap"><span data-t="foot1"></span><span data-t="foot2"></span></footer>
+
+<script>
+var T = {
+  de: {
+    banner: 'Simulation – Kursprojekt IAL FVG (Arturo Campobasso). Keine echte Website.',
+    tagline: 'Bio-Weingut · Italien', nav1: 'Vorteile', nav2: 'So funktioniert’s', nav3: 'Weine & Preise', navCta: 'Muster anfordern',
+    heroKicker: 'Für Restaurants und Weinhandlungen in Zürich',
+    h1: 'Italienischer Bio-Wein, den Ihre Gäste nicht im Supermarkt finden.',
+    heroP: 'Klarer Preis frei Haus in CHF, Lieferung direkt aus Zürich und ein Agent vor Ort, der Deutsch spricht und Sie persönlich betreut.',
+    cta1: 'Kostenloses Musterpaket anfordern', cta2: 'Preisliste ansehen',
+    b1: 'Bio-zertifiziert', b2: 'Nicht im Detailhandel', b3: 'Erhältlich bei Vegani, Zürich',
+    heroAlt: 'Drei Weinflaschen auf einem Holztisch vor Bio-Weinbergen',
+    advH: 'Warum Gastronomen uns wählen',
+    a1h: 'Ihre Marge ist geschützt', a1p: 'Unsere Weine gibt es nicht bei Coop oder Migros. Ihre Gäste können den Preis nicht im Laden vergleichen.',
+    a2h: 'Klarer Preis frei Haus', a2p: 'Preise in CHF, inklusive Zoll, MWST und Lieferung. Keine Überraschungen auf der Rechnung.',
+    a3h: 'Vor Ort in Zürich', a3p: 'Lager bei der Weinhandlung Vegani, schnelle Lieferung und ein Agent, der Ihren Betrieb kennt.',
+    a4h: 'Eine Geschichte für den Tisch', a4p: 'Bio-Weinbau und Familienbetrieb. Wir schulen Ihr Service-Team, damit es den Wein gut verkauft.',
+    stepsH: 'So funktioniert’s – ohne Risiko',
+    s1h: 'Musterpaket anfordern', s1p: 'Formular ausfüllen, wir schicken Ihnen eine Auswahl unserer Weine.',
+    s2h: 'Degustation mit unserem Agenten', s2p: 'In Ihrem Betrieb oder bei einer Profi-Degustation bei Vegani.',
+    s3h: 'Kleine erste Bestellung', s3p: 'Ab einem gemischten Karton, ohne Verpflichtung.',
+    s4h: 'Lieferung aus Zürich', s4p: 'Nachbestellung einfach per WhatsApp oder E-Mail.',
+    winesH: 'Weine & Preise für Gastronomen', winesP: 'Preise in CHF pro Flasche (0,75 l), frei Haus im Raum Zürich, inklusive Zoll und MWST.',
+    thWine: 'Wein', thType: 'Typ', thPair: 'Passt zu', thPrice: 'Preis frei Haus',
+    min: 'Mindestbestellung: 1 gemischter Karton (6 Flaschen).', kit: 'Profi-Kit herunterladen (Weinbeschreibungen, Food-Pairing, Mini-Schulung)',
+    tastAlt: 'Sommelier schenkt bei einer Degustation Rotwein ein',
+    tastKicker: 'Profi-Degustationen in Zürich', tastH: 'Probieren Sie zuerst, bestellen Sie danach.',
+    tastP: 'Regelmässig bei der Weinhandlung Vegani: Sie und Ihr Team probieren unsere Weine mit unserem Agenten, bevor Sie etwas bestellen. Termine auf Anfrage.',
+    formH: 'Kostenloses Musterpaket', formP: 'Füllen Sie das Formular aus. Unser Agent in Zürich meldet sich innerhalb von 24 Stunden und vereinbart mit Ihnen eine Degustation.',
+    formWa: 'Lieber direkt sprechen? Schreiben Sie uns auf WhatsApp.',
+    fName: 'Name', fBiz: 'Betrieb', fMail: 'E-Mail', fTel: 'Telefon', fCity: 'Ort', fType: 'Art des Betriebs',
+    o1: 'Restaurant', o2: 'Weinhandlung', o3: 'Hotel', check: 'Ich möchte auch einen Degustationstermin', submit: 'Musterpaket anfordern',
+    thanksH: 'Vielen Dank!', thanksP: 'Unser Agent in Zürich meldet sich innerhalb von 24 Stunden bei Ihnen.', back: 'Zurück zum Formular',
+    foot1: 'Vini Castello di Sopra · Bio-Weingut · Italien · Erhältlich bei Vegani, Zürich', foot2: 'Simulation für ein Kursprojekt – keine echte Website',
+    wt: ['Weiss, Bio', 'Rot, Bio', 'Rot Riserva, Bio', 'Schaumwein Brut, Bio'],
+    wp: ['Fisch, Vorspeisen, Risotto', 'Pasta, Pizza, weisses Fleisch', 'Wild, Braten, gereifter Käse', 'Aperitif, Meeresfrüchte']
+  },
+  it: {
+    banner: 'Simulazione – progetto didattico IAL FVG (Arturo Campobasso). Non è un sito reale.',
+    tagline: 'Cantina biologica · Italia', nav1: 'Vantaggi', nav2: 'Come funziona', nav3: 'Vini e prezzi', navCta: 'Richiedi i campioni',
+    heroKicker: 'Per ristoranti ed enoteche a Zurigo',
+    h1: 'Vino biologico italiano che i tuoi clienti non trovano al supermercato.',
+    heroP: 'Prezzo chiaro in CHF consegnato nel tuo locale, consegna direttamente da Zurigo e un agente sul posto che parla tedesco e ti segue di persona.',
+    cta1: 'Richiedi il box campioni gratuito', cta2: 'Vedi il listino',
+    b1: 'Certificato bio', b2: 'Non nella grande distribuzione', b3: 'Disponibile da Vegani, Zurigo',
+    heroAlt: 'Tre bottiglie di vino su un tavolo di legno davanti ai vigneti bio',
+    advH: 'Perché i ristoratori ci scelgono',
+    a1h: 'Il tuo margine è protetto', a1p: 'I nostri vini non sono da Coop o Migros. I tuoi clienti non possono confrontare il prezzo in negozio.',
+    a2h: 'Prezzo chiaro, consegnato', a2p: 'Prezzi in CHF, con dogana, IVA e consegna inclusi. Nessuna sorpresa in fattura.',
+    a3h: 'Presenti a Zurigo', a3p: 'Magazzino all’enoteca Vegani, consegne veloci e un agente che conosce il tuo locale.',
+    a4h: 'Una storia da raccontare al tavolo', a4p: 'Viticoltura biologica e azienda di famiglia. Formiamo il tuo personale di sala per vendere bene il vino.',
+    stepsH: 'Come funziona – senza rischi',
+    s1h: 'Richiedi il box campioni', s1p: 'Compila il modulo, ti mandiamo una selezione dei nostri vini.',
+    s2h: 'Degustazione con il nostro agente', s2p: 'Nel tuo locale o in una degustazione per professionisti da Vegani.',
+    s3h: 'Primo ordine piccolo', s3p: 'Da un cartone misto, senza impegno.',
+    s4h: 'Consegna da Zurigo', s4p: 'Riordini semplici via WhatsApp o email.',
+    winesH: 'Vini e prezzi per la ristorazione', winesP: 'Prezzi in CHF a bottiglia (0,75 l), consegnati nella zona di Zurigo, con dogana e IVA incluse.',
+    thWine: 'Vino', thType: 'Tipo', thPair: 'Abbinamento', thPrice: 'Prezzo consegnato',
+    min: 'Ordine minimo: 1 cartone misto (6 bottiglie).', kit: 'Scarica il kit per professionisti (schede, abbinamenti, mini formazione)',
+    tastAlt: 'Un sommelier versa vino rosso durante una degustazione',
+    tastKicker: 'Degustazioni per professionisti a Zurigo', tastH: 'Prima assaggi, poi ordini.',
+    tastP: 'Regolarmente all’enoteca Vegani: tu e il tuo staff assaggiate i nostri vini con il nostro agente prima di ordinare. Date su richiesta.',
+    formH: 'Box campioni gratuito', formP: 'Compila il modulo. Il nostro agente a Zurigo ti ricontatta entro 24 ore per fissare una degustazione.',
+    formWa: 'Preferisci parlare subito? Scrivici su WhatsApp.',
+    fName: 'Nome', fBiz: 'Locale', fMail: 'Email', fTel: 'Telefono', fCity: 'Città', fType: 'Tipo di locale',
+    o1: 'Ristorante', o2: 'Enoteca', o3: 'Hotel', check: 'Vorrei anche un appuntamento per una degustazione', submit: 'Richiedi il box campioni',
+    thanksH: 'Grazie!', thanksP: 'Il nostro agente a Zurigo ti ricontatterà entro 24 ore.', back: 'Torna al modulo',
+    foot1: 'Vini Castello di Sopra · Cantina biologica · Italia · Disponibile da Vegani, Zurigo', foot2: 'Simulazione per un progetto didattico – non è un sito reale',
+    wt: ['Bianco, bio', 'Rosso, bio', 'Rosso Riserva, bio', 'Spumante Brut, bio'],
+    wp: ['Pesce, antipasti, risotto', 'Pasta, pizza, carni bianche', 'Selvaggina, arrosti, formaggi stagionati', 'Aperitivo, frutti di mare']
+  },
+  en: {
+    banner: 'Simulation – IAL FVG course project (Arturo Campobasso). Not a real website.',
+    tagline: 'Organic winery · Italy', nav1: 'Benefits', nav2: 'How it works', nav3: 'Wines & prices', navCta: 'Request samples',
+    heroKicker: 'For restaurants and wine shops in Zurich',
+    h1: 'Organic Italian wine your guests won’t find at the supermarket.',
+    heroP: 'A clear delivered price in CHF, delivery straight from Zurich and a local agent who speaks German and looks after you in person.',
+    cta1: 'Request a free sample box', cta2: 'See the price list',
+    b1: 'Certified organic', b2: 'Not sold in supermarkets', b3: 'Available at Vegani, Zurich',
+    heroAlt: 'Three wine bottles on a wooden table in front of organic vineyards',
+    advH: 'Why restaurants choose us',
+    a1h: 'Your margin is protected', a1p: 'Our wines are not sold at Coop or Migros. Your guests can’t compare the price in a shop.',
+    a2h: 'A clear delivered price', a2p: 'Prices in CHF including customs, VAT and delivery. No surprises on the invoice.',
+    a3h: 'Right here in Zurich', a3p: 'Stock at the Vegani wine shop, fast delivery and an agent who knows your business.',
+    a4h: 'A story for the table', a4p: 'Organic winemaking and a family estate. We train your floor staff so they can sell the wine well.',
+    stepsH: 'How it works – no risk',
+    s1h: 'Request a sample box', s1p: 'Fill in the form and we send you a selection of our wines.',
+    s2h: 'Tasting with our agent', s2p: 'At your place or at a trade tasting at Vegani.',
+    s3h: 'Small first order', s3p: 'From one mixed case, no commitment.',
+    s4h: 'Delivery from Zurich', s4p: 'Reorder easily by WhatsApp or email.',
+    winesH: 'Wines & trade prices', winesP: 'Prices in CHF per bottle (0.75 l), delivered in the Zurich area, customs and VAT included.',
+    thWine: 'Wine', thType: 'Type', thPair: 'Pairs with', thPrice: 'Delivered price',
+    min: 'Minimum order: 1 mixed case (6 bottles).', kit: 'Download the trade kit (wine sheets, food pairing, mini staff training)',
+    tastAlt: 'A sommelier pours red wine during a tasting',
+    tastKicker: 'Trade tastings in Zurich', tastH: 'Taste first, order later.',
+    tastP: 'Regularly at the Vegani wine shop: you and your team taste our wines with our agent before ordering anything. Dates on request.',
+    formH: 'Free sample box', formP: 'Fill in the form. Our agent in Zurich will get back to you within 24 hours to arrange a tasting.',
+    formWa: 'Rather talk now? Message us on WhatsApp.',
+    fName: 'Name', fBiz: 'Business', fMail: 'Email', fTel: 'Phone', fCity: 'Town', fType: 'Type of business',
+    o1: 'Restaurant', o2: 'Wine shop', o3: 'Hotel', check: 'I would also like a tasting appointment', submit: 'Request sample box',
+    thanksH: 'Thank you!', thanksP: 'Our agent in Zurich will contact you within 24 hours.', back: 'Back to the form',
+    foot1: 'Vini Castello di Sopra · Organic winery · Italy · Available at Vegani, Zurich', foot2: 'Simulation for a course project – not a real website',
+    wt: ['White, organic', 'Red, organic', 'Red Riserva, organic', 'Sparkling Brut, organic'],
+    wp: ['Fish, starters, risotto', 'Pasta, pizza, white meat', 'Game, roasts, aged cheese', 'Aperitif, seafood']
+  }
+};
+
+var WINES=[{name:'Bianco del Castello',price:'CHF 16.50'},{name:'Rosso di Sopra',price:'CHF 18.90'},{name:'Torre Alta Riserva',price:'CHF 29.50'},{name:'Castello Brut Nature',price:'CHF 22.00'}];
+function setLang(l){
+  var t=T[l]; document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.getAttribute('data-t')];});
+  document.querySelectorAll('[data-alt]').forEach(function(e){e.alt=t[e.getAttribute('data-alt')];});
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false');});
+  var tb=document.getElementById('wines'); tb.innerHTML='';
+  WINES.forEach(function(w,i){var tr=document.createElement('tr');[w.name,t.wt[i],t.wp[i],w.price].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tb.appendChild(tr);});
+  try{localStorage.setItem('lang',l);}catch(e){}
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});});
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;document.getElementById('thanks').hidden=false;});
+document.getElementById('back').addEventListener('click',function(){document.getElementById('thanks').hidden=true;document.getElementById('form').hidden=false;});
+var start=(new URLSearchParams(location.search)).get('lang');
+if(!T[start]){try{start=localStorage.getItem('lang');}catch(e){}}
+setLang(T[start]?start:'de');
+</script>
+</body>
+</html>
